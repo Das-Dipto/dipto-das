@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dipto Das | Software Engineer (Flutter, Backend)</title>
+<meta name="description" content="Dipto Das is a software engineer shipping production Flutter apps and growing into backend, systems and AI integration. Full portfolio coming soon.">
+<meta name="theme-color" content="#070b12">
+<style>
+:root{--bg:#070b12;--panel:#0e1521;--line:#1c2a3d;--text:#e8eef6;--mute:#93a3b8;--cyan:#56d3f5;--blue:#3b82f6;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* Landing */
+#landing{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(2rem,env(safe-area-inset-top)) 1.5rem max(2.5rem,env(safe-area-inset-bottom));transition:opacity .6s ease,transform .6s ease}
+#landing.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.horizon{position:absolute;left:50%;bottom:-118vw;width:140vw;height:140vw;max-width:2400px;max-height:2400px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 0,#0f2238 0,#070b12 42%);box-shadow:0 -2px 0 #7fe3ff,0 -6px 26px 2px rgba(86,211,245,.55),0 -30px 120px 20px rgba(59,130,246,.28)}
+.horizon::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 14px 60px rgba(86,211,245,.22)}
+.mid{position:relative;z-index:1;margin:auto 0;max-width:40rem}
+.mid h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);line-height:1.08;letter-spacing:-.02em}
+.mid p{margin:1.25rem auto 0;color:var(--mute);font-size:clamp(1rem,2.2vw,1.2rem);max-width:30rem}
+.bar{margin:1.8rem auto 0;width:min(16rem,70%);height:3px;border-radius:3px;background:#16233a;overflow:hidden}
+.bar i{display:block;height:100%;width:38%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:load 3.2s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
+.brand{position:relative;z-index:1;font-weight:600;letter-spacing:.04em;color:var(--mute)}
+.cta{position:relative;z-index:1;font:inherit;font-weight:600;color:#04101a;background:linear-gradient(135deg,var(--cyan),#8ab4ff);border:0;border-radius:999px;padding:.95rem 1.9rem;cursor:pointer;box-shadow:0 8px 30px rgba(86,211,245,.35);transition:transform .2s,box-shadow .2s;animation:pulse 2.8s ease-in-out infinite}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(86,211,245,.5)}
+@keyframes pulse{50%{box-shadow:0 8px 44px rgba(86,211,245,.6)}}
+
+/* Profile */
+#stars{position:fixed;z-index:0}
+#landing{z-index:1}
+#profile{display:none;overflow-x:clip;position:relative;z-index:1;min-height:100svh;padding:max(1.1rem,env(safe-area-inset-top)) 1.3rem max(4.5rem,env(safe-area-inset-bottom))}
+#profile::before{content:"";position:fixed;inset:-6%;z-index:-2;pointer-events:none;background:radial-gradient(38rem 28rem at 78% 28%,rgba(139,92,246,.22),transparent 70%),radial-gradient(34rem 26rem at 12% 70%,rgba(59,130,246,.2),transparent 70%),radial-gradient(30rem 18rem at 55% 105%,rgba(86,211,245,.22),transparent 70%);transform:translate(calc(var(--mx,0)*-18px),calc(var(--my,0)*-14px));transition:transform .5s ease-out}
+#profile::after{content:"";position:fixed;left:50%;bottom:-140vw;width:150vw;height:150vw;max-width:2600px;max-height:2600px;transform:translateX(-50%);border-radius:50%;pointer-events:none;z-index:-1;box-shadow:0 -1px 0 rgba(127,227,255,.6),0 -5px 30px rgba(86,211,245,.35),0 -34px 120px rgba(139,92,246,.2)}
+body.on #landing{display:none}
+body.on #profile{display:flex;flex-direction:column;gap:1.6rem;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1240px;width:100%;margin:0 auto}
+.back{font:inherit;font-size:.85rem;color:var(--mute);background:none;border:0;padding:.3rem 0;cursor:pointer}
+.back:hover,.links a:hover{color:var(--cyan)}
+.links{display:flex;gap:1.3rem}
+.links a{font-size:.9rem;font-weight:600;text-decoration:none;transition:color .2s}
+.hero{flex:1;display:grid;gap:1.6rem;max-width:1240px;width:100%;margin:0 auto;align-items:center}
+.pill{display:inline-block;padding:.28rem .8rem;border:1px solid #1f6f5c;background:rgba(11,42,36,.6);color:#7ee8c8;border-radius:999px;font-size:.82rem}
+h1.name{margin-top:1rem;font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,10vw,8rem);line-height:.92;letter-spacing:-.035em;background:linear-gradient(120deg,#fff 20%,#9be7ff 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:1.1rem;color:var(--cyan);font-weight:500;font-size:clamp(1rem,1.6vw,1.2rem)}
+.lead{margin-top:.8rem;color:#b6c3d4;max-width:31rem}
+.sys{--s:min(88vw,26rem);position:relative;width:var(--s);height:var(--s);margin:0 auto}
+.core{position:absolute;inset:40%;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem;background:radial-gradient(circle at 35% 30%,#bff0ff,#3b82f6 55%,#1b2a6b);box-shadow:0 0 40px rgba(86,211,245,.6),0 0 100px rgba(59,130,246,.4)}
+.ring{position:absolute;border:1px dashed rgba(147,200,255,.25);border-radius:50%;animation:spin var(--t) linear infinite;animation-delay:var(--d)}
+.sys:hover .ring,.sys:hover .p{animation-play-state:paused}
+.p{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.45rem;font:inherit;font-size:.82rem;color:var(--text);background:none;border:0;cursor:pointer;white-space:nowrap;animation:unspin var(--t) linear infinite;animation-delay:var(--d)}
+.p i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);transition:transform .25s}
+.p:hover i,.p.on i{transform:scale(1.7)}
+.p.on{font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes unspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.det{max-width:27rem;margin:1rem auto 0;padding:.9rem 1.1rem;border-radius:14px;border:1px solid rgba(147,200,255,.2);background:rgba(10,18,32,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-height:8.2rem}
+.det b{font-size:.78rem;color:var(--c,#7ee8c8)}
+.det h3{font-size:1.1rem;font-weight:600;margin:.15rem 0 .3rem}
+.det p{font-size:.88rem;color:#b6c3d4}
+.hint{text-align:center;font-size:.78rem;color:var(--mute);margin-top:.5rem}
+.strip{max-width:1240px;width:100%;margin:0 auto;display:grid;gap:1.2rem;border-top:1px solid rgba(147,200,255,.18);padding-top:1.1rem}
+.stats{display:flex;gap:1.8rem}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1}
+.stats span,.ev span{font-size:.78rem;color:var(--mute)}
+.ev{position:relative;padding-left:1rem;font-size:.9rem}
+.ev::before{content:"";position:absolute;left:0;top:.45rem;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.ev span{display:block}
+.work{max-width:1240px;width:100%;margin:2.2rem auto 0}
+.work h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.01em;color:var(--text);margin:0}
+.work .sub{color:var(--mute);font-size:.9rem;margin-top:.3rem}
+.work+.work{margin-top:3rem}
+.grid{display:grid;gap:1.1rem;margin-top:1.1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:16px;overflow:hidden;border:1px solid rgba(147,200,255,.2);background:rgba(10,18,32,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 12px 40px -12px var(--c)}
+.art{height:8.5rem;display:grid;place-items:center;font-family:var(--serif);font-size:2.8rem;background:radial-gradient(circle at 72% 18%,rgba(255,255,255,.28),transparent 42%),linear-gradient(135deg,var(--c),#0b1226 88%)}
+.art img{width:100%;height:100%;object-fit:cover}
+.cb{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.cb h3{font-size:1.1rem;font-weight:600}
+.cb p{font-size:.88rem;color:#b6c3d4;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tags span{padding:.15rem .55rem;border:1px solid rgba(147,200,255,.3);border-radius:999px;font-size:.76rem;color:#cfe1f5}
+.stores{display:flex;gap:.5rem;flex-wrap:wrap}
+.stores a{font-size:.8rem;font-weight:600;text-decoration:none;padding:.3rem .75rem;border-radius:8px;border:1px solid var(--c);transition:background .2s}
+.stores a:hover{background:var(--c);color:#04101a}
+@media (min-width:1024px){
+  .hero{grid-template-columns:1.1fr 1fr;gap:3rem}
+  .strip{grid-template-columns:1.1fr repeat(3,1fr);align-items:center}
+}
+@media (min-width:1024px) and (min-height:720px){
+  body.on #profile{min-height:100vh;padding:1.2rem 2.5rem 2.5rem;gap:1rem}
+  .sys{--s:min(46vh,34vw)}
+  .det{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<section id="landing" aria-labelledby="uc">
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="brand">Dipto Das</div>
+  <div class="mid">
+    <h1 id="uc">Something good is being built here.</h1>
+    <p>My full portfolio is under construction and arriving soon. Until then, here is the short version of who I am.</p>
+    <div class="bar" aria-hidden="true"><i></i></div>
+  </div>
+  <button class="cta" id="open" type="button">Meet the engineer behind it</button>
+</section>
+
+<main id="profile" aria-label="About Dipto Das">
+  <div class="top">
+    <button class="back" id="back" type="button">Back to start</button>
+    <nav class="links"><a id="mail" href="mailto:DiptoDas998@gmail.com">Email</a><a href="https://github.com/Das-Dipto" target="_blank" rel="noopener">GitHub</a><a href="https://bd.linkedin.com/in/dipto-das-3025802a7" target="_blank" rel="noopener">LinkedIn</a></nav>
+  </div>
+  <div class="hero">
+    <div>
+      <span class="pill">Open to remote, hybrid and onsite roles. Relocation welcome.</span>
+      <h1 class="name">Dipto Das</h1>
+      <div class="role">Software Engineer | Flutter | Backend &amp; Infrastructure</div>
+      <p class="lead">I build, maintain and ship production apps on my own. Three years in, I own mobile development end to end and I am going deeper into backend, systems and AI integration. Based in Dhaka, Bangladesh.</p>
+    </div>
+    <div>
+      <div class="sys" aria-label="Interactive map of my work areas">
+        <div class="core" aria-hidden="true">DD</div>
+        <div class="ring" style="--t:30s;--d:0s;inset:30%"><button class="p" data-k="mobile" style="--t:30s;--d:0s;--c:#56d3f5" type="button"><i></i>Mobile</button></div><div class="ring" style="--t:44s;--d:-12s;inset:18%"><button class="p" data-k="web" style="--t:44s;--d:-12s;--c:#8b5cf6" type="button"><i></i>Web</button></div><div class="ring" style="--t:60s;--d:-30s;inset:6%"><button class="p" data-k="backend" style="--t:60s;--d:-30s;--c:#34d399" type="button"><i></i>Backend</button></div><div class="ring" style="--t:80s;--d:-50s;inset:-6%"><button class="p" data-k="ai" style="--t:80s;--d:-50s;--c:#f59e0b" type="button"><i></i>AI</button></div>
+      </div>
+      <div class="det" id="det" aria-live="polite"></div>
+      <div class="hint">Hover to pause the orbit, click a planet to explore</div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="stats"><div><b>3+</b><span>years shipping</span></div><div><b>8</b><span>production apps</span></div><div><b>3</b><span>Android, iOS, Windows</span></div></div>
+    <div class="ev">September 2023<span>Joined Shonod AI as a full-stack engineer</span></div>
+    <div class="ev">June 2025<span>Became the sole mobile developer</span></div>
+    <div class="ev">Beyond mobile<span>Shipped Windows desktop (.exe) versions of three apps</span></div>
+  </div>
+  <section class="work" aria-labelledby="apps-h">
+    <h2 id="apps-h">Shipped to production</h2>
+    <p class="sub">Three of the Flutter apps I build and maintain.</p>
+    <div class="grid" id="apps"></div>
+  </section>
+  <section class="work" aria-labelledby="be-h">
+    <h2 id="be-h">Backend and systems on GitHub</h2>
+    <p class="sub">Personal projects where I build the server side.</p>
+    <div class="grid" id="repos"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var body=document.body,land=document.getElementById('landing');
+  function show(){land.classList.add('out');setTimeout(function(){body.classList.add('on');window.scrollTo(0,0)},450);try{history.replaceState(null,'','#profile')}catch(e){}}
+  function hide(){body.classList.remove('on');land.classList.remove('out');try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  document.getElementById('open').addEventListener('click',show);
+  document.getElementById('back').addEventListener('click',hide);
+  if(location.hash==='#profile'){body.classList.add('on')}
+
+  var c=document.getElementById('stars'),x=c.getContext('2d'),S=[],W,H,D,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){D=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*D;H=c.height=innerHeight*D;S=[];var n=Math.round(W*H/(D*D)/6500);for(var i=0;i<n;i++){S.push({x:Math.random()*W,y:Math.random()*H*.85,r:(Math.random()*1.3+.3)*D,v:(Math.random()*.12+.02)*D,p:Math.random()*6.28})}}
+  function draw(t){x.clearRect(0,0,W,H);for(var i=0;i<S.length;i++){var s=S[i];s.x+=still?0:s.v;if(s.x>W)s.x=0;var a=.45+.45*Math.sin(t/900+s.p);x.globalAlpha=still?.7:a;x.fillStyle=s.r>1.2*D?'#bfe9ff':'#ffffff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}
+    if(!still)requestAnimationFrame(draw)}
+  function start(){size();requestAnimationFrame(draw)}
+  addEventListener('resize',function(){size();if(still)draw(0)});
+  start();
+})();
+</script>
+<script>
+(function(){
+  var D={
+   mobile:['Production','Mobile engineering','Sole mobile developer since June 2025. Flutter apps on Android, iOS and Windows desktop: two built from scratch, six more maintained and extended. I own architecture, state management, performance and releases.','#56d3f5'],
+   web:['Production','Full-stack web','September 2023 to May 2025 with React, Node.js, Express and MySQL: role-based interfaces, CRUD APIs, a payment gateway swap, and a reported 3-minute load cut to under 10 seconds.','#8b5cf6'],
+   backend:['Personal projects and learning','Backend and systems','Event-driven order processing in .NET 9 with Clean Architecture and DDD, plus FinShark (React with ASP.NET Core, in progress). Currently learning FastAPI, Redis and cloud.','#34d399'],
+   ai:['Production integration and personal project','AI integration','Streamed AI responses over WebSockets in production apps, and a distributed RAG knowledge platform on the side with FastAPI, FAISS, Redis and RQ.','#f59e0b']
+  },box=document.getElementById('det'),ps=document.querySelectorAll('.p');
+  function pick(k){var d=D[k];box.style.setProperty('--c',d[3]);box.innerHTML='<b></b><h3></h3><p></p>';box.children[0].textContent=d[0];box.children[1].textContent=d[1];box.children[2].textContent=d[2];ps.forEach(function(p){p.classList.toggle('on',p.dataset.k===k)})}
+  ps.forEach(function(p){p.addEventListener('click',function(){pick(p.dataset.k)})});
+  pick('mobile');
+  var pr=document.getElementById('profile');
+  addEventListener('mousemove',function(e){pr.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));pr.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))});
+})();
+</script>
+<script>
+/* EDIT HERE: paste your real store links (play, ios), screenshots (img) and repo links (url). Empty values are hidden. */
+var APPS=[
+ {name:'Teacher Room',c:'#56d3f5',img:'',play:'https://play.google.com/store/apps/details?id=com.shonod.studyroom_teacher&hl=en',ios:'',desc:'Built from scratch in Flutter, with Android, iOS and Windows desktop versions.',tags:['Flutter','Android','iOS','Windows']},
+ {name:'Runsys',c:'#8b5cf6',img:'',play:'https://play.google.com/store/apps/details?id=app.runsys.runsys&hl=en',ios:'',desc:'Built from scratch in Flutter for Android and iOS.',tags:['Flutter','Android','iOS']},
+ {name:'Stayverz',c:'#f59e0b',img:'',play:'https://play.google.com/store/search?q=Stayverz&c=apps&hl=en',ios:'',desc:'An existing Flutter app that I maintain and keep extending with new features.',tags:['Flutter','Maintained and extended']}
+];
+var REPOS=[
+ {name:'Distributed RAG Knowledge Platform',c:'#34d399',img:'',url:'https://github.com/Das-Dipto/Distributed-RAG-Knowledge-Platform-FastAPI-FAISS-Redis',desc:'Retrieval-augmented generation for searching a knowledge base, built on FastAPI, FAISS vector search and Redis-backed job queues.',tags:['FastAPI','FAISS','Redis','RQ']},
+ {name:'Event-Driven Order Processing',c:'#56d3f5',img:'',url:'https://github.com/Das-Dipto/event-driven-order-processing',desc:'An event-driven order workflow with an in-memory dispatcher, using Clean Architecture and DDD in .NET 9.',tags:['.NET 9','Clean Architecture','DDD']},
+ {name:'FinShark',c:'#a78bfa',img:'',url:'https://github.com/Das-Dipto/FinShark',desc:'A finance app with a React frontend and an ASP.NET Core API, with the API still in progress.',tags:['React','ASP.NET Core','In progress']}
+];
+(function(){
+  function mk(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt)e.textContent=txt;return e}
+  function card(d,el){
+    el.style.setProperty('--c',d.c);
+    var art=mk('div','art');
+    if(d.img){var im=mk('img');im.src=d.img;im.alt=d.name+' preview';im.loading='lazy';art.appendChild(im)}else{art.textContent=d.name.split(' ').slice(0,2).map(function(w){return w[0]}).join('');art.setAttribute('aria-hidden','true')}
+    var b=mk('div','cb');b.appendChild(mk('h3','',d.name));b.appendChild(mk('p','',d.desc));
+    var t=mk('div','tags');d.tags.forEach(function(x){t.appendChild(mk('span','',x))});b.appendChild(t);
+    el.appendChild(art);el.appendChild(b);return b}
+  var A=document.getElementById('apps');
+  APPS.forEach(function(d){var el=mk('a','card');el.href=d.play||d.ios||'#';el.target='_blank';el.rel='noopener';card(d,el);A.appendChild(el)});
+  var R=document.getElementById('repos');
+  REPOS.forEach(function(d){var el=mk('a','card');el.href=d.url||'https://github.com/Das-Dipto';el.target='_blank';el.rel='noopener';card(d,el);R.appendChild(el)});
+})();
+</script>
+<script>
+(function(){var m=document.getElementById('mail');
+if(m&&!matchMedia('(pointer:coarse)').matches){m.href='https://mail.google.com/mail/?view=cm&fs=1&to=DiptoDas998@gmail.com';m.target='_blank';m.rel='noopener'}})();
+</script>
+</body>
+</html>
